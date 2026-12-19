@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NEO X | Ultimate Mathematics Laboratory</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;color:#fff;font-family:"Exo 2","Segoe UI",Arial,sans-serif;
+ background:linear-gradient(120deg,#100b38,#142c62,#52145e,#063d59);
+ background-size:300% 300%;animation:bg 18s infinite;
+}
+@keyframes bg{50%{background-position:100% 50%}}
+header{text-align:center;padding:24px 10px}
+.logo{font-size:48px;filter:drop-shadow(0 0 15px cyan)}
+h1{
+ margin:0;font-size:48px;letter-spacing:9px;
+ background:linear-gradient(90deg,#70ffff,#fff,#ff83ed,#ffe66b);
+ color:transparent;background-clip:text
+}
+.subtitle{font-size:12px;letter-spacing:4px;color:#c8eaff}
+.layout{
+ max-width:1650px;margin:auto;padding:12px;
+ display:grid;grid-template-columns:220px minmax(300px,1fr) 245px;gap:14px
+}
+.panel{
+ background:#101a39ed;border:1px solid #68dfff88;
+ border-radius:16px;padding:16px;min-width:0;
+ box-shadow:0 0 20px #00cfff22
+}
+h2{color:#71f5ff;font-size:17px;letter-spacing:2px}
+h3{color:#e5aaff;font-size:14px}
+p,.small{font-size:12px;color:#bcd8ed;line-height:1.6}
+input,textarea,select,button{
+ width:100%;padding:11px;margin:5px 0;
+ border:1px solid #67dcff88;border-radius:9px;
+ background:#09152d;color:white;font:inherit
+}
+textarea{min-height:85px;resize:vertical}
+button{
+ cursor:pointer;font-weight:bold;
+ background:linear-gradient(90deg,#1768ad,#7438a7)
+}
+button:hover{filter:brightness(1.3)}
+.result{
+ white-space:pre-wrap;overflow-wrap:anywhere;
+ background:#07152c;border:1px solid #4ddfff88;
+ border-radius:10px;padding:13px;margin-top:9px;
+ min-height:48px;line-height:1.7;font-size:13px
+}
+.topic,.historyItem{
+ display:block;width:100%;text-align:left;
+ background:#172b50;border:1px solid #536b9b;
+ padding:9px;margin:5px 0;font-size:12px
+}
+.historyItem{overflow-wrap:anywhere}
+hr{border:0;border-top:1px solid #ffffff25;margin:17px 0}
+.graphControls{
+ display:grid;grid-template-columns:repeat(4,1fr);gap:5px
+}
+.graphControls button{font-size:12px;padding:9px}
+#graphContainer{
+ background:#071225;border:1px solid #5bdfff;
+ border-radius:12px;overflow:hidden;position:relative
+}
+#graph{
+ width:100%;height:460px;display:block;
+ touch-action:none;cursor:crosshair
+}
+#graphContainer:fullscreen{
+ background:#071225;padding:12px;
+ display:flex;flex-direction:column
+}
+#graphContainer:fullscreen #graph{
+ flex:1;height:100%!important
+}
+#geoFigure{
+ background:#071225;border:1px solid #61eaff;
+ border-radius:12px;padding:10px;text-align:center;min-height:200px
+}
+#geoFigure svg{
+ width:100%;max-width:360px;height:190px;display:block;margin:auto
+}
+#geoFigure .shape{
+ fill:#214c82;fill-opacity:.55;
+ stroke:#6df5ff;stroke-width:3;stroke-linejoin:round
+}
+#geoFigure .dimension{fill:white;font-size:12px}
+#geoInputs{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
+}
+#geoInputs label{font-size:12px;color:#aeeaff}
+#geoInputs input{margin-top:5px}
+#variableInputs{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px
+}
+#variableInputs label{font-size:12px;color:#aeeaff}
+footer{text-align:center;padding:25px;color:#aac9e5;font-size:12px}
+@media(max-width:950px){.layout{grid-template-columns:1fr}}
+@media(max-width:500px){
+ h1{font-size:34px}
+ .graphControls{grid-template-columns:repeat(2,1fr)}
+ #geoInputs,#variableInputs{grid-template-columns:1fr}
+}
+
+/* NEO X ADVANCED MODULES */
+.advancedCanvas{width:100%;display:block;background:#071225;border:1px solid #5bdfff;border-radius:12px;touch-action:manipulation}
+.moduleGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.moduleGrid>*{min-width:0}
+.inlineFields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.inlineFields label{font-size:12px;color:#aeeaff}
+.inlineFields input{margin-top:4px}
+@media(max-width:600px){.moduleGrid,.inlineFields{grid-template-columns:1fr}}
+
+
+
+/* NEO X — FUTURISTIC COMMAND-CENTRE LAYOUT REFRESH */
+:root{color-scheme:dark;--cyan:#65f4ff;--violet:#bd8cff;--pink:#ff79d7;--glass:rgba(8,17,43,.76);--line:rgba(105,225,255,.28)}
+html{scroll-behavior:smooth}
+body{min-height:100vh;position:relative;overflow-x:hidden;background:radial-gradient(ellipse at 12% 8%,rgba(0,220,255,.19),transparent 34%),radial-gradient(ellipse at 88% 18%,rgba(210,54,255,.19),transparent 32%),radial-gradient(ellipse at 52% 100%,rgba(28,94,255,.22),transparent 42%),linear-gradient(135deg,#050817,#0a1230 48%,#130b2c);background-size:cover;color:#f3f8ff}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.16;background-image:linear-gradient(rgba(108,220,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(108,220,255,.16) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 88%)}
+header{position:relative;max-width:1650px;margin:22px auto 12px;padding:25px 18px 22px;border:1px solid rgba(118,229,255,.28);border-radius:25px;background:linear-gradient(115deg,rgba(13,31,68,.86),rgba(38,17,69,.72),rgba(7,47,72,.78));box-shadow:0 18px 60px rgba(0,0,0,.32),inset 0 1px rgba(255,255,255,.12);overflow:hidden}
+header:before{content:"";position:absolute;left:8%;right:8%;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--cyan),var(--pink),var(--violet),transparent);filter:drop-shadow(0 0 8px var(--cyan))}
+header:after{content:"MATH INTELLIGENCE SYSTEM  /  OFFLINE MODE";display:inline-block;margin-top:13px;padding:6px 13px;border:1px solid rgba(104,229,255,.25);border-radius:99px;background:rgba(3,12,31,.42);color:#9cefff;font-size:9px;letter-spacing:2.4px}
+.logo{display:flex;align-items:center;justify-content:center;margin:0 auto 6px;filter:drop-shadow(0 0 18px #3ceaff)}
+.neo-brain{display:block;width:76px;height:76px;overflow:visible;animation:brainPulse 3.2s ease-in-out infinite}
+@keyframes brainPulse{0%,100%{filter:brightness(1) drop-shadow(0 0 5px #4deeff)}50%{filter:brightness(1.22) drop-shadow(0 0 13px #a36bff)}}
+h1{font-size:clamp(38px,5vw,62px);letter-spacing:12px;text-shadow:0 0 26px rgba(95,228,255,.28)}
+.subtitle{font-size:10px;letter-spacing:5px;color:#c7dfff}
+header p{margin:9px 0 0;letter-spacing:3px;font-size:10px;color:#b7d8f4}
+.layout{max-width:1650px;margin:0 auto;padding:12px 16px 30px;display:grid;grid-template-columns:minmax(205px,245px) minmax(420px,1fr) minmax(220px,270px);gap:17px;align-items:start}
+.panel{position:relative;min-width:0;padding:20px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(155deg,rgba(12,25,57,.91),rgba(8,15,39,.86));box-shadow:0 15px 42px rgba(0,0,0,.26),inset 0 1px rgba(255,255,255,.07);backdrop-filter:blur(14px)}
+.layout>aside:first-child,.layout>aside:last-child{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;scrollbar-width:thin;scrollbar-color:#286a91 transparent}
+.layout>main{padding:24px;box-shadow:0 20px 60px rgba(0,0,0,.32),0 0 30px rgba(0,210,255,.055),inset 0 1px rgba(255,255,255,.08)}
+.panel h2{display:flex;align-items:center;gap:9px;margin:0 0 14px;padding:0 0 11px;border-bottom:1px solid rgba(105,225,255,.18);font-size:15px;letter-spacing:1.8px;color:#8df5ff;text-shadow:0 0 14px rgba(61,225,255,.22)}
+.panel h3{margin:19px 0 7px;color:#e2b2ff;font-size:11px;letter-spacing:1.6px}
+p,.small{color:#b8cce8;font-size:12px;line-height:1.7}
+input,textarea,select{width:100%;padding:12px 13px;margin:6px 0;border:1px solid rgba(101,217,255,.25);border-radius:11px;background:rgba(3,11,30,.78);color:#f3f8ff;outline:none;transition:border-color .2s,box-shadow .2s,transform .2s}
+textarea{min-height:112px;line-height:1.6}
+input:focus,textarea:focus,select:focus{border-color:#6cecff;box-shadow:0 0 0 3px rgba(70,218,255,.1),0 0 18px rgba(70,218,255,.12)}
+button{position:relative;overflow:hidden;width:100%;padding:11px 13px;margin:6px 0;border:1px solid rgba(134,222,255,.3);border-radius:11px;background:linear-gradient(105deg,#126e9e,#5142a5 58%,#873b9b);color:#fff;font-size:11px;letter-spacing:.7px;font-weight:800;box-shadow:0 7px 18px rgba(0,0,0,.2);transition:transform .18s,filter .18s,box-shadow .18s}
+button:hover{filter:brightness(1.2);transform:translateY(-2px);box-shadow:0 10px 24px rgba(35,190,255,.17)}
+button:active{transform:translateY(0)}
+.topic,.historyItem{padding:10px 11px;border:1px solid rgba(105,183,255,.16);border-radius:10px;background:linear-gradient(100deg,rgba(24,49,88,.9),rgba(27,29,69,.82));color:#d9eaff;font-size:11px;letter-spacing:.25px}
+.topic:hover,.historyItem:hover{border-color:rgba(100,235,255,.55);background:linear-gradient(100deg,rgba(24,72,105,.95),rgba(57,37,91,.9))}
+.result{min-height:52px;padding:15px;border:1px solid rgba(98,224,255,.24);border-radius:13px;background:linear-gradient(135deg,rgba(3,14,34,.92),rgba(12,22,52,.9));color:#d8f7ff;box-shadow:inset 0 0 22px rgba(20,165,220,.045);line-height:1.8}
+hr{height:1px;border:0;margin:23px 0;background:linear-gradient(90deg,transparent,rgba(100,221,255,.34),rgba(210,120,255,.25),transparent)}
+.graphControls{gap:8px;margin:9px 0 12px}
+.graphControls button{min-height:38px}
+#graphContainer,#geoFigure,.advancedCanvas{border:1px solid rgba(99,225,255,.45);border-radius:15px;background:radial-gradient(ellipse at center,rgba(17,38,72,.95),#030b1d 78%);box-shadow:inset 0 0 28px rgba(22,160,220,.08),0 8px 25px rgba(0,0,0,.2)}
+#graph{height:480px}
+#geoFigure{padding:14px}
+#geoFigure .shape{filter:drop-shadow(0 0 5px rgba(88,232,255,.25))}
+#geoInputs,#variableInputs,.inlineFields{gap:10px}
+#geoInputs label,#variableInputs label,.inlineFields label{color:#b9eaff;font-size:11px}
+footer{padding:30px 12px;color:#7fa6c9;letter-spacing:1.5px;font-size:10px}
+@media(max-width:1120px){.layout{grid-template-columns:210px minmax(0,1fr)}.layout>aside:last-child{position:static;grid-column:1/-1;max-height:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.layout>aside:last-child>*{min-width:0}}
+@media(max-width:760px){header{margin:10px 10px 4px;border-radius:18px}.layout{grid-template-columns:1fr;padding:10px;gap:12px}.layout>aside:first-child,.layout>aside:last-child{position:static;max-height:none;overflow:visible}.layout>aside:last-child{display:block}.layout>main{padding:17px}.panel{padding:16px}#graph{height:360px}h1{letter-spacing:7px}}
+@media(max-width:480px){.subtitle{letter-spacing:2px}.graphControls{grid-template-columns:repeat(2,minmax(0,1fr))}#graph{height:300px}.panel h2{font-size:13px}}
+
+
+/* NEO X MODULE DASHBOARD + SINGLE-WORKSPACE NAVIGATION */
+#dashboard{max-width:1450px;margin:0 auto;padding:12px 20px 42px}
+.dashboardIntro{text-align:center;margin:8px auto 24px;max-width:760px}
+.dashboardIntro h2{justify-content:center;border:0;margin:0 0 8px;font-size:clamp(20px,3vw,28px);letter-spacing:3px}
+.dashboardIntro p{font-size:13px;color:#b9d6f3;letter-spacing:.5px}
+#moduleCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.moduleCard{min-height:142px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;text-align:left;padding:19px;border:1px solid rgba(105,225,255,.3);border-radius:19px;background:linear-gradient(145deg,rgba(15,42,79,.94),rgba(29,20,67,.94));box-shadow:0 12px 32px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.08);transition:transform .2s,border-color .2s,box-shadow .2s}
+.moduleCard:hover{transform:translateY(-4px);border-color:#73efff;box-shadow:0 16px 36px rgba(0,190,255,.16)}
+.moduleCard .cardTop{display:flex;align-items:center;justify-content:space-between;width:100%;gap:12px}
+.moduleCard .cardIcon{font-size:27px;filter:drop-shadow(0 0 10px rgba(92,230,255,.45))}
+.moduleCard .cardNumber{font-size:10px;letter-spacing:2px;color:#80cce8}
+.moduleCard strong{display:block;margin-top:13px;font-size:15px;letter-spacing:1px;color:#effaff}
+.moduleCard small{display:block;margin-top:5px;color:#a9c6e6;font-size:11px;line-height:1.5;font-weight:400}
+.moduleCard .openHint{margin-top:13px;color:#78eaff;font-size:9px;letter-spacing:1.8px}
+#workspace{max-width:1250px;margin:0 auto;padding:12px 18px 38px}
+.modulePage{display:none;animation:moduleEnter .24s ease-out}
+.modulePage.active{display:block}
+.modulePage.panel{padding:clamp(16px,3vw,28px)}
+.modulePage>h2:first-child{font-size:18px;margin-bottom:17px}
+.moduleToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;padding-bottom:13px;border-bottom:1px solid rgba(105,225,255,.2)}
+.moduleToolbar .backButton{width:auto;min-width:145px;margin:0;background:linear-gradient(100deg,#087e9e,#5142a5)}
+.moduleToolbar .moduleLabel{font-size:10px;color:#91dff3;letter-spacing:2px;text-align:right}
+#moduleWorkspaceContent{min-width:0}
+#moduleWorkspaceContent .modulePage{width:100%}
+#moduleWorkspaceContent .modulePage h2:first-of-type{margin-top:0}
+#dashboard[hidden],#workspace[hidden]{display:none!important}
+@keyframes moduleEnter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){#moduleCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#dashboard{padding:8px 12px 28px}#moduleCards{grid-template-columns:1fr;gap:11px}.moduleCard{min-height:120px;padding:16px}#workspace{padding:8px 10px 28px}.moduleToolbar{align-items:flex-start;flex-direction:column}.moduleToolbar .moduleLabel{text-align:left}}
+
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo" aria-label="NEO X futuristic neural brain logo">
+<svg class="neo-brain" viewBox="0 0 120 120" role="img" aria-label="Futuristic glowing circuit brain">
+ <defs>
+  <linearGradient id="brainMetal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".28" stop-color="#65f7ff"/><stop offset=".62" stop-color="#9b7cff"/><stop offset="1" stop-color="#ff59d6"/></linearGradient>
+  <filter id="brainGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ </defs>
+ <circle cx="60" cy="60" r="52" fill="#071329" fill-opacity=".7" stroke="#4deeff" stroke-opacity=".55" stroke-width="1.5"/>
+ <circle cx="60" cy="60" r="46" fill="none" stroke="#9d69ff" stroke-opacity=".55" stroke-dasharray="3 5"/>
+ <g fill="none" stroke="url(#brainMetal)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" filter="url(#brainGlow)">
+  <path d="M58 27c-5-8-17-7-21 1-10-1-16 8-13 17-8 6-7 18 1 23-3 10 5 19 15 18 4 9 16 10 22 3V32c0-3-1-4-4-5Z"/>
+  <path d="M62 27c5-8 17-7 21 1 10-1 16 8 13 17 8 6 7 18-1 23 3 10-5 19-15 18-4 9-16 10-22 3V32c0-3 1-4 4-5Z"/>
+  <path d="M31 47h13l7 8h9m-29 15h13l7-7h9m-8-27v9l8 7m-5 32v-9l5-5M89 47H76l-7 8h-9m29 15H76l-7-7h-9m8-27v9l-8 7m5 32v-9l-5-5"/>
+  <path d="M60 19v-7m-8 8-4-7m20 7 4-7M60 100v8m-17-5-5 6m39-6 5 6" stroke-width="2"/>
+ </g>
+ <g fill="#eaffff" filter="url(#brainGlow)"><circle cx="60" cy="27" r="2.6"/><circle cx="29" cy="47" r="2.4"/><circle cx="91" cy="47" r="2.4"/><circle cx="29" cy="70" r="2.4"/><circle cx="91" cy="70" r="2.4"/><circle cx="60" cy="96" r="2.6"/></g>
+ <path d="M15 60h8m74 0h8" stroke="#65f7ff" stroke-width="1.5" stroke-linecap="round"/>
+</svg></div>
+ <h1>NEO X</h1>
+ <div class="subtitle">ULTIMATE MATHEMATICS LABORATORY</div>
+ <p>EXPLORE • CALCULATE • SOLVE • VISUALIZE</p>
+</header>
+
+<section id="dashboard">
+ <div class="dashboardIntro">
+  <h2>◈ MATHEMATICS COMMAND CENTRE</h2>
+  <p>Choose a laboratory to open its dedicated workspace. All tools remain available offline in this single HTML file.</p>
+ </div>
+ <div id="moduleCards" aria-label="Mathematics modules"></div>
+</section>
+<section id="workspace" hidden aria-live="polite">
+ <div class="moduleToolbar">
+  <button class="backButton" onclick="showDashboard()">← BACK TO DASHBOARD</button>
+  <div class="moduleLabel">NEO X / MODULE WORKSPACE</div>
+ </div>
+ <div id="moduleWorkspaceContent"></div>
+</section>
+
+<div class="layout" id="legacyLayout" hidden>
+
+<aside class="panel">
+ <h2>◈ HISTORY</h2>
+ <div id="history" class="small"></div>
+ <button onclick="clearHistory()">CLEAR HISTORY</button>
+ <hr>
+ <h3>QUICK TESTS</h3>
+ <button class="topic" onclick="example('2x+3y+4z','x=1,y=2,z=3')">Multiple variables</button>
+ <button class="topic" onclick="example('2a+3b','a=12,b=34')">A and B variables</button>
+ <button class="topic" onclick="example('x^2+5x+6','x=2')">Algebra expression</button>
+ <button class="topic" onclick="example('sin(pi/6)+cos(pi/3)','')">Trigonometry</button>
+ <button class="topic" onclick="example('sqrt(144)+log(100)','')">Functions</button>
+ <button class="topic" onclick="example('x+y=10\\nx-y=2','')">Equation system</button>
+ <hr>
+ <h3>GEOMETRY QUICK TESTS</h3>
+ <button class="topic" onclick="selectGeo('2D','circle')">2D Circle</button>
+ <button class="topic" onclick="selectGeo('2D','rectangle')">2D Rectangle</button>
+ <button class="topic" onclick="selectGeo('3D','cube')">3D Cube</button>
+ <button class="topic" onclick="selectGeo('3D','cylinder')">3D Cylinder</button>
+</aside>
+
+<main class="panel">
+ <h2>◈ MATHEMATICAL SOLVER</h2>
+ <p>Enter an expression or equation. NEO X detects variable names automatically.</p>
+ <h3>01 — QUESTION INPUT</h3>
+ <textarea id="expression" placeholder="Example: 2x + 3y + 4z"></textarea>
+ <h3>02 — VARIABLE VALUES</h3>
+ <p>Enter values in the boxes below, or use the assignment format.</p>
+ <div id="variableInputs"></div>
+ <input id="values" placeholder="Example: x=1, y=2, z=3, a=12, b=34">
+ <div id="detected" class="small">Detected variables appear here.</div>
+ <button onclick="calculate()">⚡ SOLVE QUESTION</button>
+ <button onclick="solveSystem()">SOLVE SIMULTANEOUS EQUATIONS</button>
+ <div id="calcResult" class="result">NEO X READY.</div>
+
+ <hr>
+ <h2>◈ ADVANCED GRAPH GENERATOR</h2>
+ <p>Try y=x^2, y=sin(x), y=2x+3, x^2+y^2=25.</p>
+ <input id="graphEquation" placeholder="Enter graph equation">
+ <div class="graphControls">
+  <button onclick="zoomGraph(1.25)">＋ ZOOM IN</button>
+  <button onclick="zoomGraph(.8)">－ ZOOM OUT</button>
+  <button onclick="resetGraph()">RESET</button>
+  <button onclick="toggleFullscreen()">⛶ MAXIMIZE</button>
+ </div>
+ <div id="graphContainer">
+  <canvas id="graph" width="1000" height="600"></canvas>
+ </div>
+ <div id="graphInfo" class="result">X = 0 | Y = 0</div>
+
+ <hr>
+ <h2>◈ 2D & 3D GEOMETRY LABORATORY</h2>
+ <p>Select a dimension and shape. The figure and measurements update automatically.</p>
+ <h3>SELECT DIMENSION</h3>
+ <select id="geoDimension" onchange="renderGeometryUI()">
+  <option value="2D">2D FIGURES</option>
+  <option value="3D">3D FIGURES</option>
+ </select>
+ <h3>SELECT SHAPE</h3>
+ <select id="geoShape" onchange="updateGeometryShape()"></select>
+ <h3>◈ AUTOMATIC FIGURE BOX</h3>
+ <div id="geoFigure">Select a shape to display its figure.</div>
+ <h3>ENTER MEASUREMENTS</h3>
+ <div id="geoInputs"></div>
+ <button onclick="calculateGeometry()">⚡ CALCULATE GEOMETRY</button>
+ <div id="geometryResult" class="result">Your geometry results will appear here.</div>
+
+ <hr>
+ <h2>◈ CALCULUS LABORATORY</h2>
+ <h3>Numerical derivative</h3>
+ <input id="derivativeExpr" placeholder="Example: x^3+2x">
+ <input id="derivativeAt" type="number" value="2">
+ <button onclick="differentiate()">CALCULATE DERIVATIVE</button>
+ <div id="derivativeResult" class="result"></div>
+ <h3>Numerical integration</h3>
+ <input id="integralExpr" placeholder="Example: x^2">
+ <div style="display:flex;gap:8px">
+  <input id="integralA" type="number" value="0" placeholder="Lower limit">
+  <input id="integralB" type="number" value="2" placeholder="Upper limit">
+ </div>
+ <button onclick="integrate()">CALCULATE INTEGRAL</button>
+ <div id="integralResult" class="result"></div>
+
+ <hr>
+ <h2>◈ STATISTICS LABORATORY</h2>
+ <input id="statisticsInput" placeholder="Example: 10,20,30,40,50">
+ <button onclick="statistics()">CALCULATE STATISTICS</button>
+ <div id="statisticsResult" class="result"></div> <hr>
+ <h2>◈ SYMBOLIC MATHEMATICS ENGINE</h2>
+ <p>Try supported identities such as (x+3)^2, (x-4)^2, (x+5)(x-5), or a quadratic such as x^2+5x+6.</p>
+ <input id="symbolicInput" placeholder="Enter an expression or quadratic polynomial">
+ <button onclick="symbolicMath()">ANALYZE / EXPAND / FACTOR</button>
+ <div id="symbolicResult" class="result">Symbolic results will appear here. This module supports selected identities and integer-root quadratics.</div>
+
+ <hr>
+ <h2>◈ ADVANCED MATRIX LABORATORY</h2>
+ <p>Enter matrix A and (optionally) matrix B. Use commas between columns and new lines between rows.</p>
+ <div class="moduleGrid">
+  <div><h3>MATRIX A</h3><textarea id="matrixA" placeholder="1,2\n3,4"></textarea></div>
+  <div><h3>MATRIX B</h3><textarea id="matrixB" placeholder="5,6\n7,8"></textarea></div>
+ </div>
+ <div class="moduleGrid">
+  <button onclick="matrixOperation('add')">A + B</button>
+  <button onclick="matrixOperation('multiply')">A × B</button>
+  <button onclick="matrixOperation('det')">DET(A)</button>
+  <button onclick="matrixOperation('inverse')">INVERSE(A)</button>
+ </div>
+ <div id="matrixResult" class="result">Supports rectangular addition/multiplication and square determinant/inverse.</div>
+
+ <hr>
+ <h2>◈ 3D GRAPHING LABORATORY</h2>
+ <p>Plot a surface z=f(x,y). Drag the angle controls to rotate the view.</p>
+ <input id="surfaceExpr" value="sin(sqrt(x^2+y^2))" placeholder="Example: x^2-y^2">
+ <div class="inlineFields">
+  <label>Rotation X <input id="surfaceRX" type="range" min="-180" max="180" value="35" oninput="drawSurface()"></label>
+  <label>Rotation Z <input id="surfaceRZ" type="range" min="-180" max="180" value="35" oninput="drawSurface()"></label>
+ </div>
+ <button onclick="drawSurface()">PLOT 3D SURFACE</button>
+ <canvas id="surfaceCanvas" class="advancedCanvas" width="900" height="520"></canvas>
+ <div id="surfaceInfo" class="result">Surface: z = sin(sqrt(x²+y²)).</div>
+
+ <hr>
+ <h2>◈ INTERACTIVE GEOMETRY CONSTRUCTION</h2>
+ <p>Choose a construction, then click the board to place points. Triangle needs 3 points; circle needs a centre and a point on its edge.</p>
+ <select id="constructMode"><option value="triangle">Triangle</option><option value="circle">Circle (centre + edge)</option><option value="polygon">Polygon</option><option value="line">Line (2 points)</option></select>
+ <div class="graphControls"><button onclick="undoConstruction()">UNDO POINT</button><button onclick="clearConstruction()">CLEAR BOARD</button><button onclick="finishConstruction()">FINISH SHAPE</button><button onclick="downloadConstruction()">SAVE SVG</button></div>
+ <canvas id="constructionCanvas" class="advancedCanvas" width="900" height="420"></canvas>
+ <div id="constructionInfo" class="result">Points placed: 0. Click the board to begin.</div>
+
+ <hr>
+ <h2>◈ POLYNOMIAL ROOT LABORATORY</h2>
+ <p>Find approximate real roots of a polynomial or general one-variable function. Uses numerical scanning and bisection, so closely spaced or repeated roots may need a different interval.</p>
+ <input id="rootExpr" value="x^3-6x^2+11x-6" placeholder="Example: x^3-6x^2+11x-6">
+ <div class="inlineFields">
+  <label>Minimum x <input id="rootMin" type="number" value="-10" step="any"></label>
+  <label>Maximum x <input id="rootMax" type="number" value="10" step="any"></label>
+  <label>Scan steps <input id="rootSteps" type="number" min="100" max="20000" value="4000"></label>
+  <label>Precision <select id="rootPrecision"><option value="1e-6">Standard</option><option value="1e-9">High</option><option value="1e-12">Very high</option></select></label>
+ </div>
+ <button onclick="findPolynomialRoots()">FIND REAL ROOTS</button>
+ <div id="rootResult" class="result">Enter a polynomial to find its real roots.</div>
+
+ <hr>
+ <h2>◈ VECTOR MATHEMATICS LAB</h2>
+ <p>Enter 2D or 3D vectors as comma-separated components.</p>
+ <div class="moduleGrid">
+  <div><h3>VECTOR A</h3><input id="vectorA" value="2,3,4" placeholder="2,3,4"></div>
+  <div><h3>VECTOR B</h3><input id="vectorB" value="5,1,2" placeholder="5,1,2"></div>
+ </div>
+ <div class="moduleGrid">
+  <button onclick="vectorOperation('add')">A + B</button>
+  <button onclick="vectorOperation('subtract')">A − B</button>
+  <button onclick="vectorOperation('dot')">DOT PRODUCT</button>
+  <button onclick="vectorOperation('cross')">CROSS PRODUCT</button>
+  <button onclick="vectorOperation('angle')">ANGLE BETWEEN</button>
+  <button onclick="vectorOperation('magnitudes')">MAGNITUDES</button>
+ </div>
+ <div id="vectorResult" class="result">Vector operations support matching 2D or 3D dimensions. Cross product requires 3D vectors.</div>
+
+ <hr>
+ <h2>◈ NUMBER THEORY & MODULAR ARITHMETIC</h2>
+ <div class="moduleGrid">
+  <label>Integer A <input id="ntA" type="number" value="84" step="1"></label>
+  <label>Integer B <input id="ntB" type="number" value="30" step="1"></label>
+  <label>Modulus m <input id="ntM" type="number" value="11" step="1"></label>
+ </div>
+ <div class="moduleGrid">
+  <button onclick="numberTheory('gcd')">GCD & LCM</button>
+  <button onclick="numberTheory('factor')">PRIME FACTORISATION OF A</button>
+  <button onclick="numberTheory('mod')">MODULAR ARITHMETIC</button>
+  <button onclick="numberTheory('prime')">PRIME TESTS</button>
+ </div>
+ <div id="numberTheoryResult" class="result">Explore divisibility, prime factors, greatest common divisor and modular operations.</div>
+
+ <hr>
+ <h2>◈ SEQUENCES & SERIES LAB</h2>
+ <div class="inlineFields">
+  <label>Sequence type <select id="sequenceType"><option value="arithmetic">Arithmetic</option><option value="geometric">Geometric</option></select></label>
+  <label>Number of terms n <input id="sequenceN" type="number" min="1" max="10000" value="10"></label>
+  <label>First term a₁ <input id="sequenceA" type="number" value="3" step="any"></label>
+  <label>Common difference / ratio <input id="sequenceD" type="number" value="2" step="any"></label>
+ </div>
+ <button onclick="calculateSequence()">GENERATE SEQUENCE & SUM</button>
+ <div id="sequenceResult" class="result">Calculate arithmetic and geometric terms, nth term and partial sum.</div>
+
+ <hr>
+ <h2>◈ FRACTAL EXPLORER</h2>
+ <p>Explore the Mandelbrot set. Click a location to zoom in around that point.</p>
+ <div class="inlineFields">
+  <label>Zoom <input id="fractalZoom" type="number" min="1" max="1000000" value="1" step="1"></label>
+  <label>Iterations <input id="fractalIterations" type="number" min="20" max="500" value="100" step="10"></label>
+ </div>
+ <button onclick="drawFractal()">GENERATE FRACTAL</button>
+ <canvas id="fractalCanvas" class="advancedCanvas" width="700" height="420"></canvas>
+ <div id="fractalInfo" class="result">Mandelbrot set explorer. Click the image to zoom.</div>
+
+ <hr>
+ <h2>◈ COMPLEX NUMBERS LABORATORY</h2>
+ <p>Enter two complex numbers in the form a + bi, then choose an operation. The imaginary unit satisfies i² = −1.</p>
+ <div class="moduleGrid">
+  <div><h3>COMPLEX NUMBER A</h3><div class="inlineFields"><label>Real part <input id="complexAReal" type="number" value="3" step="any"></label><label>Imaginary part <input id="complexAImag" type="number" value="2" step="any"></label></div></div>
+  <div><h3>COMPLEX NUMBER B</h3><div class="inlineFields"><label>Real part <input id="complexBReal" type="number" value="1" step="any"></label><label>Imaginary part <input id="complexBImag" type="number" value="-4" step="any"></label></div></div>
+ </div>
+ <label>Operation <select id="complexOperationType"><option value="add">Addition (A + B)</option><option value="subtract">Subtraction (A − B)</option><option value="multiply">Multiplication (A × B)</option><option value="divide">Division (A ÷ B)</option><option value="conjugate">Conjugate of A</option><option value="magnitude">Magnitude of A</option><option value="argument">Argument of A</option></select></label>
+ <button onclick="complexOperation()">CALCULATE COMPLEX OPERATION</button>
+ <div id="complexResult" class="result">Complex number results will appear here.</div>
+
+ <hr>
+ <h2>◈ PROBABILITY SIMULATION LAB</h2>
+ <div class="inlineFields">
+  <label>Experiment <select id="probType"><option value="coin">Coin toss</option><option value="dice">Dice roll</option><option value="twoDice">Sum of two dice</option></select></label>
+  <label>Number of trials <input id="probTrials" type="number" min="1" max="100000" value="1000"></label>
+ </div>
+ <button onclick="runProbability()">RUN SIMULATION</button>
+ <div id="probResult" class="result">Run a simulation to compare experimental frequencies.</div>
+ <canvas id="probCanvas" class="advancedCanvas" width="900" height="300"></canvas>
+
+</main>
+
+<aside class="panel">
+ <h2>◈ TOPIC EXPLORER</h2>
+ <p>Choose a topic to read its explanation.</p>
+ <div id="topics"></div>
+ <hr>
+ <h3>VARIABLE EXAMPLES</h3>
+ <p>
+ x=2, y=7, z=9<br>
+ a=12, b=34, c=56<br>
+ p=5, q=8, r=10<br>
+ m=4, n=6, t=11
+ </p>
+ <hr>
+ <h3>GEOMETRY COVERAGE</h3>
+ <p>
+ 2D: Circle, square, rectangle, triangle, parallelogram, trapezium, rhombus.<br><br>
+ 3D: Cube, cuboid, cylinder, cone, sphere, hemisphere.
+ </p>
+ <hr>
+ <h3>ABOUT NEO X</h3>
+ <p>An offline mathematics learning and calculation laboratory with numerical, symbolic, geometric, vector, matrix, sequence and probability tools.</p>
+</aside>
+
+</div>
+<footer>NEO X • ULTIMATE MATHEMATICS LABORATORY • OFFLINE EDITION</footer>
+
+<script>
+/* ========== DASHBOARD / MODULE ROUTER ========== */
+(function buildModuleDashboard(){
+ const layout=document.getElementById('legacyLayout');
+ const dashboard=document.getElementById('dashboard');
+ const workspace=document.getElementById('workspace');
+ const content=document.getElementById('moduleWorkspaceContent');
+ const cards=document.getElementById('moduleCards');
+ if(!layout||!dashboard||!workspace||!content||!cards)return;
+ const iconFor=t=>{
+  const x=t.toLowerCase();
+  if(x.includes('solver'))return '∑'; if(x.includes('graph'))return '⌁';
+  if(x.includes('geometry'))return '◇'; if(x.includes('calculus'))return '∫';
+  if(x.includes('statistics'))return '▥'; if(x.includes('matrix'))return '▦';
+  if(x.includes('complex'))return 'ℂ'; if(x.includes('probability'))return '◉';
+  if(x.includes('vector'))return '⇢'; if(x.includes('root'))return '√';
+  if(x.includes('polynomial'))return 'xⁿ'; if(x.includes('number theory'))return '№';
+  if(x.includes('sequence'))return '∞'; if(x.includes('fractal'))return '✳';
+  if(x.includes('symbolic'))return 'ƒ'; if(x.includes('history'))return '◷';
+  if(x.includes('topic'))return '⌘'; return '✧';
+ };
+ const descFor=t=>{
+  const x=t.toLowerCase();
+  if(x.includes('solver'))return 'Solve expressions, equations and systems with variable support.';
+  if(x.includes('graph'))return 'Plot functions, equations and explore 2D or 3D graphs.';
+  if(x.includes('geometry'))return x.includes('construction')?'Build and save interactive geometric drawings.':'Calculate 2D and 3D shapes, measurements and figures.';
+  if(x.includes('calculus'))return 'Explore numerical differentiation and definite integration.';
+  if(x.includes('statistics'))return 'Analyze data sets and calculate statistical measures.';
+  if(x.includes('matrix'))return 'Add, multiply, find determinants and matrix inverses.';
+  if(x.includes('complex'))return 'Explore complex-number calculations and representations.';
+  if(x.includes('probability'))return 'Run probability experiments and compare frequencies.';
+  if(x.includes('vector'))return 'Work with vector operations, products, magnitudes and angles.';
+  if(x.includes('root'))return 'Find approximate real roots with numerical methods.';
+  if(x.includes('polynomial'))return 'Expand selected identities and analyze polynomials.';
+  if(x.includes('number theory'))return 'Explore factors, primes, GCD, LCM and modular arithmetic.';
+  if(x.includes('sequence'))return 'Generate arithmetic and geometric sequences and sums.';
+  if(x.includes('fractal'))return 'Explore and zoom into the Mandelbrot set.';
+  if(x.includes('symbolic'))return 'Expand identities and analyze supported algebraic expressions.';
+  if(x.includes('history'))return 'Review previous calculations and quick tests.';
+  if(x.includes('topic'))return 'Browse explanations across major mathematics topics.';
+  return 'Open this dedicated mathematics workspace.';
+ };
+ let modules=[];
+ const main=layout.querySelector('main');
+ if(main){
+  let current=null;
+  [...main.childNodes].forEach(node=>{
+   if(node.nodeType===1 && node.tagName==='H2'){
+    current=document.createElement('section');
+    current.className='panel modulePage';
+    current.dataset.moduleTitle=node.textContent.replace(/^◈\s*/,'').trim();
+    content.appendChild(current); modules.push(current);
+   }
+   if(current)current.appendChild(node);
+  });
+  main.remove();
+ }
+ layout.querySelectorAll(':scope > aside').forEach(aside=>{
+  const h=aside.querySelector('h2');
+  const title=h?h.textContent.replace(/^◈\s*/,'').trim():'Additional Tools';
+  const page=document.createElement('section'); page.className='panel modulePage'; page.dataset.moduleTitle=title;
+  while(aside.firstChild)page.appendChild(aside.firstChild);
+  content.appendChild(page); modules.push(page);
+ });
+ layout.remove();
+ modules.forEach((page,index)=>{
+  const title=page.dataset.moduleTitle||'Mathematics Module';
+  const id='neo-module-'+index; page.id=id;
+  const card=document.createElement('button'); card.type='button'; card.className='moduleCard';
+  card.innerHTML='<span class="cardTop"><span class="cardIcon">'+iconFor(title)+'</span><span class="cardNumber">MODULE '+String(index+1).padStart(2,'0')+'</span></span><span><strong></strong><small></small><span class="openHint">OPEN MODULE →</span></span>';
+  card.querySelector('strong').textContent=title;
+  card.querySelector('small').textContent=descFor(title);
+  card.addEventListener('click',()=>openModule(id)); cards.appendChild(card);
+ });
+ window.showDashboard=function(){workspace.hidden=true;dashboard.hidden=false;window.scrollTo({top:0,behavior:'smooth'});};
+ window.openModule=function(id){
+  dashboard.hidden=true;workspace.hidden=false;
+  modules.forEach(page=>page.classList.toggle('active',page.id===id));
+  const page=modules.find(x=>x.id===id);
+  const label=workspace.querySelector('.moduleLabel');
+  if(label)label.textContent='NEO X / '+(page?page.dataset.moduleTitle:'MODULE').toUpperCase();
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(page){
+   requestAnimationFrame(()=>{
+    if(typeof drawGraph==='function')drawGraph();
+    if(typeof drawSurface==='function')drawSurface();
+    if(typeof drawConstruction==='function')drawConstruction();
+    if(typeof drawFractal==='function' && page.dataset.moduleTitle.toLowerCase().includes('fractal'))drawFractal();
+   });
+  }
+ };
+ window.showDashboard();
+})();
+
+
+/* ========== EXPRESSION ENGINE ========== */
+const FUN={
+ sin:Math.sin,cos:Math.cos,tan:Math.tan,
+ asin:Math.asin,acos:Math.acos,atan:Math.atan,
+ sqrt:Math.sqrt,abs:Math.abs,ln:Math.log,
+ log:Math.log10,exp:Math.exp,floor:Math.floor,
+ ceil:Math.ceil,round:Math.round,sinh:Math.sinh,
+ cosh:Math.cosh,tanh:Math.tanh,min:Math.min,
+ max:Math.max,pow:Math.pow
+};
+
+function tokenize(s){
+ s=s.replace(/π/g,"pi").replace(/×/g,"*").replace(/÷/g,"/");
+ let a=[],i=0;
+ while(i<s.length){
+  if(/\s/.test(s[i])){i++;continue}
+  let n=s.slice(i).match(/^(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?/i);
+  if(n){a.push({t:"n",v:+n[0]});i+=n[0].length;continue}
+  let id=s.slice(i).match(/^[a-zA-Z_][a-zA-Z_0-9]*/);
+  if(id){a.push({t:"id",v:id[0].toLowerCase()});i+=id[0].length;continue}
+  if("+-*/^(),".includes(s[i])){a.push({t:s[i],v:s[i]});i++;continue}
+  throw Error("Unsupported character: "+s[i]);
+ }
+ let out=[];
+ for(let j=0;j<a.length;j++){
+  let p=out[out.length-1],c=a[j];
+  if(p){
+   let end=["n","id",")"].includes(p.t);
+   let start=["n","id","("].includes(c.t);
+   let call=p.t==="id"&&c.t==="("&&FUN[p.v];
+   if(end&&start&&!call)out.push({t:"*",v:"*"});
+  }
+  out.push(c);
+ }
+ out.push({t:"EOF"});
+ return out;
+}
+
+function parseExpression(source,env={}){
+ let a=tokenize(source),i=0;
+ const peek=()=>a[i],take=()=>a[i++];
+ const expect=t=>{if(peek().t!==t)throw Error("Expected "+t);return take()};
+ function primary(){
+  let t=take();
+  if(t.t==="n")return t.v;
+  if(t.t==="id"){
+   if(t.v==="pi")return Math.PI;
+   if(t.v==="e")return Math.E;
+   if(FUN[t.v]){
+    expect("(");let args=[add()];
+    while(peek().t===","){take();args.push(add())}
+    expect(")");return FUN[t.v](...args);
+   }
+   if(Object.hasOwn(env,t.v))return env[t.v];
+   throw Error("Missing variable value: "+t.v);
+  }
+  if(t.t==="("){let v=add();expect(")");return v}
+  if(t.t==="+")return unary();
+  if(t.t==="-")return -unary();
+  throw Error("Invalid expression");
+ }
+ function power(){
+  let v=primary();
+  if(peek().t==="^"){take();v=Math.pow(v,unary())}
+  return v;
+ }
+ function unary(){
+  if(peek().t==="+"){take();return unary()}
+  if(peek().t==="-"){take();return -unary()}
+  return power();
+ }
+ function multiply(){
+  let v=unary();
+  while(peek().t==="*"||peek().t==="/"){
+   let op=take().t,r=unary();v=op==="*"?v*r:v/r;
+  }
+  return v;
+ }
+ function add(){
+  let v=multiply();
+  while(peek().t==="+"||peek().t==="-"){
+   let op=take().t,r=multiply();v=op==="+"?v+r:v-r;
+  }
+  return v;
+ }
+ let result=add();
+ if(peek().t!=="EOF")throw Error("Unexpected extra input");
+ if(!Number.isFinite(result))throw Error("Result is not a finite real number");
+ return result;
+}
+function getVariables(s){
+ const ignored=new Set([...Object.keys(FUN),"pi","e"]);
+ return [...new Set((s.match(/[a-zA-Z_][a-zA-Z_0-9]*/g)||[])
+ .map(x=>x.toLowerCase()))].filter(x=>!ignored.has(x));
+}
+function fmt(v){return Number(v.toPrecision(12)).toString()}
+
+function readValues(){
+ let obj={};
+ document.querySelectorAll("#variableInputs input").forEach(input=>{
+  if(input.value.trim()!=="")obj[input.dataset.variable]=Number(input.value);
+ });
+ let raw=document.getElementById("values").value.trim();
+ if(raw)raw.split(/[,;\n]+/).forEach(item=>{
+  let p=item.split("=");
+  if(p.length!==2)throw Error("Use x=2, y=3 format.");
+  let name=p[0].trim().toLowerCase(),v=Number(p[1].trim());
+  if(!/^[a-z_][a-z_0-9]*$/.test(name)||!Number.isFinite(v))
+   throw Error("Invalid assignment: "+item);
+  obj[name]=v;
+ });
+ return obj;
+}
+
+function showVariables(){
+ let s=document.getElementById("expression").value;
+ let vars=getVariables(s);
+ document.getElementById("detected").textContent=
+ "DETECTED VARIABLES: "+(vars.join(", ").toUpperCase()||"NONE");
+ let box=document.getElementById("variableInputs");
+ let old={};
+ box.querySelectorAll("input").forEach(i=>old[i.dataset.variable]=i.value);
+ box.innerHTML="";
+ vars.forEach(v=>{
+  let label=document.createElement("label");
+  label.textContent=v.toUpperCase()+" value";
+  let input=document.createElement("input");
+  input.type="number";input.step="any";
+  input.placeholder="Enter "+v;
+  input.dataset.variable=v;
+  input.value=old[v]||"";
+  label.appendChild(input);box.appendChild(label);
+ });
+}
+document.getElementById("expression").addEventListener("input",showVariables);
+
+function calculate(){
+ let out=document.getElementById("calcResult");
+ try{
+  let q=document.getElementById("expression").value.trim();
+  if(!q)throw Error("Enter a question.");
+  let env=readValues();
+  if(q.includes("=")){
+   let p=q.split("=");
+   if(p.length!==2)throw Error("Use one equation here. Use the system solver for multiple equations.");
+   let l=parseExpression(p[0],env),r=parseExpression(p[1],env);
+   out.textContent="LEFT SIDE = "+fmt(l)+
+    "\nRIGHT SIDE = "+fmt(r)+
+    "\nDIFFERENCE = "+fmt(l-r)+
+    "\n"+(Math.abs(l-r)<1e-9?"Equation is TRUE.":"Equation is NOT balanced.");
+   save(q,out.textContent);return;
+  }
+  let vars=getVariables(q);
+  let missing=vars.filter(v=>!Object.hasOwn(env,v));
+  if(missing.length)throw Error("Enter values for: "+missing.join(", "));
+  let ans=parseExpression(q,env);
+  out.textContent="ANSWER = "+fmt(ans)+
+   "\n\nSUBSTITUTION:\n"+   Object.entries(env).map(([k,v])=>k+" = "+v).join("\n");
+  save(q,fmt(ans));
+ }catch(e){out.textContent="MESSAGE: "+e.message}
+}
+function example(q,v){
+ document.getElementById("expression").value=q;
+ document.getElementById("values").value=v;
+ showVariables();calculate();
+}
+
+/* ========== SIMULTANEOUS EQUATIONS ========== */
+function linearSolve(A,b){
+ let n=b.length,M=A.map((r,i)=>[...r,b[i]]);
+ for(let c=0;c<n;c++){
+  let p=c;
+  for(let r=c+1;r<n;r++)
+   if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;
+  if(Math.abs(M[p][c])<1e-12)throw Error("No unique solution found.");
+  [M[c],M[p]]=[M[p],M[c]];
+  let d=M[c][c];
+  for(let j=c;j<=n;j++)M[c][j]/=d;
+  for(let r=0;r<n;r++)if(r!==c){
+   let f=M[r][c];
+   for(let j=c;j<=n;j++)M[r][j]-=f*M[c][j];
+  }
+ }
+ return M.map(r=>r[n]);
+}
+function residual(eq,env){
+ let p=eq.split("=");
+ if(p.length!==2)throw Error("Each equation needs one equals sign.");
+ return parseExpression(p[0],env)-parseExpression(p[1],env);
+}
+function solveSystem(){
+ let out=document.getElementById("calcResult");
+ try{
+  let lines=document.getElementById("expression").value
+   .split(/\n|;/).map(s=>s.trim()).filter(Boolean);
+  if(!lines.length)throw Error("Enter equations on separate lines.");
+  let known=readValues();
+  let vars=[...new Set(lines.flatMap(getVariables))]
+   .filter(v=>!Object.hasOwn(known,v));
+  if(!vars.length)throw Error("No unknown variables found.");
+  if(lines.length!==vars.length)
+   throw Error("For this numerical solver, enter the same number of equations as unknown variables.");
+  let x=vars.map(()=>1);
+  function envAt(z){
+   let env={...known};vars.forEach((v,i)=>env[v]=z[i]);return env;
+  }
+  function F(z){return lines.map(eq=>residual(eq,envAt(z)))}
+  let ok=false;
+  for(let it=0;it<100;it++){
+   let f=F(x),norm=Math.sqrt(f.reduce((s,v)=>s+v*v,0));
+   if(norm<1e-9){ok=true;break}
+   let J=vars.map(()=>[]),h=1e-6;
+   for(let j=0;j<vars.length;j++){
+    let z=[...x];z[j]+=h;let fp=F(z);
+    for(let i=0;i<vars.length;i++)J[i][j]=(fp[i]-f[i])/h;
+   }
+   let d=linearSolve(J,f);
+   x=x.map((v,i)=>v-d[i]);
+   if(x.some(v=>!Number.isFinite(v)))throw Error("Numerical solver became unstable.");
+  }
+  if(!ok&&Math.sqrt(F(x).reduce((s,v)=>s+v*v,0))>1e-6)
+   throw Error("No convergence. Try another system or starting point.");
+  out.textContent="NUMERICAL SOLUTION\n"+
+   vars.map((v,i)=>"\n"+v.toUpperCase()+" = "+fmt(x[i])).join("")+
+   "\n\nEquation residuals:\n"+
+   lines.map((eq,i)=>eq+" : "+fmt(F(x)[i])).join("\n");
+  save(lines.join(";"),out.textContent);
+ }catch(e){out.textContent="SOLVER MESSAGE: "+e.message}
+}
+
+/* ========== GRAPH ENGINE ========== */
+let scale=10,cx=0,cy=0,drag=false,last=null;
+const canvas=document.getElementById("graph");
+const ctx=canvas.getContext("2d");
+function bounds(){
+ return {xmin:cx-scale,xmax:cx+scale,ymin:cy-scale*.6,ymax:cy+scale*.6};
+}
+function drawGraph(){
+ let info=document.getElementById("graphInfo");
+ try{
+  let src=document.getElementById("graphEquation").value.trim();
+  if(!src)throw Error("Enter an equation or function.");
+  let W=canvas.width,H=canvas.height,r=bounds();
+  let px=x=>(x-r.xmin)/(r.xmax-r.xmin)*W;
+  let py=y=>H-(y-r.ymin)/(r.ymax-r.ymin)*H;
+  ctx.clearRect(0,0,W,H);ctx.fillStyle="#071225";ctx.fillRect(0,0,W,H);
+  let step=scale<=2?.25:scale<=5?.5:scale<=15?1:scale<=40?5:10;
+  ctx.strokeStyle="#203958";ctx.lineWidth=1;
+  ctx.fillStyle="#b9dff8";ctx.font="13px Arial";
+  for(let x=Math.ceil(r.xmin/step)*step;x<=r.xmax;x+=step){
+   let X=px(x);ctx.beginPath();ctx.moveTo(X,0);ctx.lineTo(X,H);ctx.stroke();
+   if(Math.abs(x)>1e-10)ctx.fillText(fmt(x),X+3,Math.max(15,Math.min(H-5,py(0)+17)));
+  }
+  for(let y=Math.ceil(r.ymin/step)*step;y<=r.ymax;y+=step){
+   let Y=py(y);ctx.beginPath();ctx.moveTo(0,Y);ctx.lineTo(W,Y);ctx.stroke();
+   if(Math.abs(y)>1e-10)ctx.fillText(fmt(y),Math.max(2,Math.min(W-35,px(0)+5)),Y-4);
+  }
+  ctx.strokeStyle="#e8f7ff";ctx.lineWidth=2;ctx.beginPath();
+  if(r.xmin<=0&&r.xmax>=0){ctx.moveTo(px(0),0);ctx.lineTo(px(0),H)}
+  if(r.ymin<=0&&r.ymax>=0){ctx.moveTo(0,py(0));ctx.lineTo(W,py(0))}
+  ctx.stroke();
+  ctx.fillStyle="white";ctx.fillText("X",W-18,Math.max(14,Math.min(H-5,py(0)-7)));
+  ctx.fillText("Y",Math.min(W-15,px(0)+8),15);
+  let parts=src.split("="),implicit=parts.length===2&&getVariables(src).includes("y");
+  ctx.strokeStyle="#61f7ff";ctx.lineWidth=3;
+  if(implicit){
+   let L=parts[0],R=parts[1];
+   for(let ix=0;ix<W;ix+=2)for(let iy=0;iy<H;iy+=2){
+    let x=r.xmin+ix/W*(r.xmax-r.xmin);
+    let y=r.ymax-iy/H*(r.ymax-r.ymin);
+    try{
+     let v=parseExpression(L,{x,y})-parseExpression(R,{x,y});
+     if(Math.abs(v)<.04)ctx.fillRect(ix,iy,2,2);
+    }catch(e){}
+   }
+  }else{
+   let expr=parts.length===2?parts[1].trim():src.replace(/^y\s*=/i,"").trim();
+   ctx.beginPath();let started=false,prev=null;
+   for(let i=0;i<=W;i++){
+    let x=r.xmin+i/W*(r.xmax-r.xmin);
+    try{
+     let y=parseExpression(expr,{x}),Y=py(y);
+     if(!Number.isFinite(y)||Y < -H*2||Y>H*3||
+       (prev!==null&&Math.abs(Y-prev)>H)){
+      started=false;prev=Y;continue;
+     }
+     if(!started){ctx.moveTo(i,Y);started=true}
+     else ctx.lineTo(i,Y);
+     prev=Y;
+    }catch(e){started=false;prev=null}
+   }
+   ctx.stroke();
+  }
+  info.textContent="GRAPH: "+src+
+   "\nX range: "+fmt(r.xmin)+" to "+fmt(r.xmax)+
+   "\nY range: "+fmt(r.ymin)+" to "+fmt(r.ymax)+
+   "\nMove pointer over graph for X and Y coordinates. Drag to pan.";
+ }catch(e){info.textContent="GRAPH MESSAGE: "+e.message}
+}
+function zoomGraph(f){scale=Math.max(.01,Math.min(100000,scale/f));drawGraph()}
+function resetGraph(){scale=10;cx=0;cy=0;drawGraph()}
+async function toggleFullscreen(){
+ let box=document.getElementById("graphContainer");
+ try{
+  if(!document.fullscreenElement)await box.requestFullscreen();
+  else await document.exitFullscreen();
+  drawGraph();
+ }catch(e){document.getElementById("graphInfo").textContent="Fullscreen unavailable."}
+}
+canvas.addEventListener("pointermove",e=>{
+ let rect=canvas.getBoundingClientRect();
+ let px=(e.clientX-rect.left)/rect.width*canvas.width;
+ let py=(e.clientY-rect.top)/rect.height*canvas.height;
+ let r=bounds();
+ let x=r.xmin+px/canvas.width*(r.xmax-r.xmin);
+ let y=r.ymax-py/canvas.height*(r.ymax-r.ymin);
+ if(drag&&last){
+  let dx=e.clientX-last.x,dy=e.clientY-last.y;
+  cx-=dx/rect.width*2*scale;
+  cy+=dy/rect.height*1.2*scale;
+  last={x:e.clientX,y:e.clientY};drawGraph();
+ }
+ document.getElementById("graphInfo").textContent=
+ "X = "+fmt(x)+" | Y = "+fmt(y)+"\nGraph coordinates under pointer.";
+});
+canvas.addEventListener("pointerdown",e=>{
+ drag=true;last={x:e.clientX,y:e.clientY};
+ canvas.setPointerCapture(e.pointerId);
+});
+function stopDrag(){drag=false;last=null}
+canvas.addEventListener("pointerup",stopDrag);
+canvas.addEventListener("pointercancel",stopDrag);
+canvas.addEventListener("wheel",e=>{
+ e.preventDefault();zoomGraph(e.deltaY<0?1.15:.87);
+},{passive:false});
+document.getElementById("graphEquation").addEventListener("change",drawGraph);
+document.addEventListener("fullscreenchange",drawGraph);
+
+/* ========== CALCULUS ========== */
+function differentiate(){
+ try{
+  let s=document.getElementById("derivativeExpr").value;
+  let x=Number(document.getElementById("derivativeAt").value),h=1e-5;
+  let f=t=>parseExpression(s,{x:t});
+  let d=(f(x+h)-f(x-h))/(2*h);
+  document.getElementById("derivativeResult").textContent=
+   "Derivative at x="+x+" ≈ "+fmt(d)+"\nCentral difference approximation.";
+ }catch(e){document.getElementById("derivativeResult").textContent=e.message}
+}
+function integrate(){
+ try{
+  let s=document.getElementById("integralExpr").value;
+  let a=Number(document.getElementById("integralA").value);
+  let b=Number(document.getElementById("integralB").value);
+  let n=10000,h=(b-a)/n;
+  let f=x=>parseExpression(s,{x}),sum=f(a)+f(b);
+  for(let i=1;i<n;i++)sum+=(i%2?4:2)*f(a+i*h);
+  document.getElementById("integralResult").textContent=
+   "Numerical integral ≈ "+fmt(sum*h/3)+"\nSimpson's rule approximation.";
+ }catch(e){document.getElementById("integralResult").textContent=e.message}
+}
+
+/* ========== STATISTICS ========== */
+function statistics(){
+ try{
+  let a=document.getElementById("statisticsInput").value
+   .split(/[,;\s]+/).filter(Boolean).map(Number);
+  if(!a.length||a.some(v=>!Number.isFinite(v)))throw Error("Enter valid numbers.");
+  let s=[...a].sort((x,y)=>x-y),sum=a.reduce((x,y)=>x+y,0),mean=sum/a.length;
+  let median=s.length%2?s[(s.length-1)/2]:(s[s.length/2-1]+s[s.length/2])/2;
+  let variance=a.reduce((v,x)=>v+(x-mean)**2,0)/a.length;
+  document.getElementById("statisticsResult").textContent=
+   "Count: "+a.length+"\nSum: "+fmt(sum)+"\nMean: "+fmt(mean)+
+   "\nMedian: "+fmt(median)+"\nMinimum: "+Math.min(...a)+
+   "\nMaximum: "+Math.max(...a)+"\nPopulation variance: "+fmt(variance)+
+   "\nStandard deviation: "+fmt(Math.sqrt(variance));
+ }catch(e){document.getElementById("statisticsResult").textContent=e.message}
+}
+
+/* ========== GEOMETRY FIGURES AND CALCULATIONS ========== */
+const S=`<svg viewBox="0 0 300 190">`;
+const geo={
+ "2D":{
+  circle:{name:"Circle",fields:[["r","Radius"]],svg:S+`<circle class="shape" cx="145" cy="90" r="62"/><path d="M145 90H207" stroke="white"/><text class="dimension" x="170" y="82">r</text></svg>`},
+  square:{name:"Square",fields:[["a","Side"]],svg:S+`<rect class="shape" x="85" y="35" width="110" height="110"/><text class="dimension" x="135" y="165">a</text></svg>`},
+  rectangle:{name:"Rectangle",fields:[["l","Length"],["w","Width"]],svg:S+`<rect class="shape" x="55" y="45" width="190" height="95"/><text class="dimension" x="135" y="160">Length</text><text class="dimension" x="250" y="95">Width</text></svg>`},
+  triangle:{name:"Triangle",fields:[["b","Base"],["h","Height"],["s1","Side 1"],["s2","Side 2"]],svg:S+`<path class="shape" d="M55 145L245 145L165 30Z"/><path d="M165 30V145" stroke="white" stroke-dasharray="5 4"/><text class="dimension" x="135" y="165">Base</text><text class="dimension" x="172" y="90">Height</text></svg>`},
+  parallelogram:{name:"Parallelogram",fields:[["b","Base"],["s","Side"],["h","Height"]],svg:S+`<path class="shape" d="M95 40L255 40L205 140L45 140Z"/><path d="M95 40V140" stroke="white" stroke-dasharray="5 4"/><text class="dimension" x="140" y="160">Base</text></svg>`},
+  trapezium:{name:"Trapezium",fields:[["a","Parallel side A"],["b","Parallel side B"],["c","Side C"],["d","Side D"],["h","Height"]],svg:S+`<path class="shape" d="M90 40L210 40L260 140L40 140Z"/><text class="dimension" x="140" y="30">a</text><text class="dimension" x="140" y="160">b</text></svg>`},
+  rhombus:{name:"Rhombus",fields:[["d1","Diagonal 1"],["d2","Diagonal 2"],["s","Side"]],svg:S+`<path class="shape" d="M145 20L250 90L145 160L40 90Z"/><path d="M40 90H250M145 20V160" stroke="white" stroke-dasharray="5 4"/><text class="dimension" x="150" y="82">d1</text><text class="dimension" x="153" y="110">d2</text></svg>`}
+ },
+ "3D":{
+  cube:{name:"Cube",fields:[["a","Edge length"]],svg:S+`<path class="shape" d="M65 65H155V155H65Z M65 65L105 30H195L155 65 M155 65L195 30V120L155 155"/><text class="dimension" x="100" y="170">a</text></svg>`},
+  cuboid:{name:"Cuboid",fields:[["l","Length"],["w","Width"],["h","Height"]],svg:S+`<path class="shape" d="M45 65H190V145H45Z M45 65L85 30H230L190 65 M190 65L230 30V110L190 145"/><text class="dimension" x="110" y="160">Length</text><text class="dimension" x="205" y="90">Height</text></svg>`},
+  cylinder:{name:"Cylinder",fields:[["r","Radius"],["h","Height"]],svg:S+`<path class="shape" d="M80 45V140A65 18 0 0 0 210 140V45"/><ellipse class="shape" cx="145" cy="45" rx="65" ry="18"/><path d="M80 140A65 18 0 0 0 210 140" fill="none" stroke="#6df5ff" stroke-width="3"/><text class="dimension" x="155" y="100">h</text><text class="dimension" x="145" y="30">r</text></svg>`},
+  cone:{name:"Cone",fields:[["r","Radius"],["h","Height"]],svg:S+`<path class="shape" d="M145 25L65 145A80 20 0 0 0 225 145Z"/><ellipse cx="145" cy="145" rx="80" ry="20" fill="none" stroke="#6df5ff" stroke-width="3"/><path d="M145 25V145" stroke="white" stroke-dasharray="5 4"/><text class="dimension" x="155" y="90">h</text><text class="dimension" x="185" y="165">r</text></svg>`},
+  sphere:{name:"Sphere",fields:[["r","Radius"]],svg:S+`<circle class="shape" cx="145" cy="90" r="65"/><ellipse cx="145" cy="90" rx="65" ry="23" fill="none" stroke="white" stroke-width="2"/><path d="M145 90H210" stroke="white"/><text class="dimension" x="175" y="82">r</text></svg>`},
+  hemisphere:{name:"Hemisphere",fields:[["r","Radius"]],svg:S+`<path class="shape" d="M65 105A80 80 0 0 1 225 105Z"/><ellipse cx="145" cy="105" rx="80" ry="20" fill="none" stroke="#6df5ff" stroke-width="3"/><text class="dimension" x="175" y="96">r</text></svg>`}
+ }
+};
+
+function selectGeo(dim,key){
+ document.getElementById("geoDimension").value=dim;
+ renderGeometryUI();document.getElementById("geoShape").value=key;
+ updateGeometryShape();
+}
+function renderGeometryUI(){
+ let dim=document.getElementById("geoDimension").value;
+ let select=document.getElementById("geoShape");
+ select.innerHTML="";
+ Object.entries(geo[dim]).forEach(([key,item])=>{
+  let op=document.createElement("option");
+  op.value=key;op.textContent=item.name;select.appendChild(op);
+ });
+ updateGeometryShape();
+}
+function updateGeometryShape(){
+ let dim=document.getElementById("geoDimension").value;
+ let key=document.getElementById("geoShape").value;
+ let item=geo[dim][key];if(!item)return;
+ document.getElementById("geoFigure").innerHTML=item.svg;
+ let box=document.getElementById("geoInputs");box.innerHTML="";
+ item.fields.forEach(([id,label])=>{
+  let wrap=document.createElement("label");wrap.textContent=label;
+  let input=document.createElement("input");
+  input.type="number";input.step="any";input.min="0";
+  input.id="geo_"+id;input.placeholder="Enter "+label.toLowerCase();
+  wrap.appendChild(input);box.appendChild(wrap);
+ });
+ document.getElementById("geometryResult").textContent=
+ "Enter measurements for "+item.name+".";
+}
+function gv(id){
+ let el=document.getElementById("geo_"+id);
+ if(!el||el.value.trim()==="")throw Error("Enter all required measurements.");
+ let v=Number(el.value);
+ if(!Number.isFinite(v)||v<=0)throw Error("Measurements must be positive numbers.");
+ return v;
+}
+function calculateGeometry(){
+ let dim=document.getElementById("geoDimension").value;
+ let key=document.getElementById("geoShape").value;
+ let out=document.getElementById("geometryResult");
+ let result=[],formulas=[];
+ try{
+  const pi=Math.PI;
+  if(dim==="2D"){
+   switch(key){
+    case "circle":{
+     let r=gv("r");
+     result=["Area = "+fmt(pi*r*r),"Circumference = "+fmt(2*pi*r)];
+     formulas=["Area = πr²","Circumference = 2πr"];break;
+    }
+    case "square":{
+     let a=gv("a");
+     result=["Area = "+fmt(a*a),"Perimeter = "+fmt(4*a)];
+     formulas=["Area = a²","Perimeter = 4a"];break;
+    }
+    case "rectangle":{
+     let l=gv("l"),w=gv("w");
+     result=["Area = "+fmt(l*w),"Perimeter = "+fmt(2*(l+w))];
+     formulas=["Area = lw","Perimeter = 2(l+w)"];break;
+    }
+    case "triangle":{
+     let b=gv("b"),h=gv("h"),s1=gv("s1"),s2=gv("s2");
+     result=["Area = "+fmt(b*h/2),"Perimeter = "+fmt(b+s1+s2)];
+     formulas=["Area = ½bh","Perimeter = side 1 + side 2 + base"];break;
+    }
+    case "parallelogram":{
+     let b=gv("b"),s=gv("s"),h=gv("h");
+     result=["Area = "+fmt(b*h),"Perimeter = "+fmt(2*(b+s))];
+     formulas=["Area = bh","Perimeter = 2(b+s)"];break;
+    }
+    case "trapezium":{
+     let a=gv("a"),b=gv("b"),c=gv("c"),d=gv("d"),h=gv("h");
+     result=["Area = "+fmt((a+b)*h/2),"Perimeter = "+fmt(a+b+c+d)];
+     formulas=["Area = ½(a+b)h","Perimeter = a+b+c+d"];break;
+    }
+    case "rhombus":{
+     let d1=gv("d1"),d2=gv("d2"),s=gv("s");
+     result=["Area = "+fmt(d1*d2/2),"Perimeter = "+fmt(4*s)];
+     formulas=["Area = ½d₁d₂","Perimeter = 4s"];break;
+    }
+   }
+  }else{
+   switch(key){
+    case "cube":{
+     let a=gv("a");
+     result=["LSA = "+fmt(4*a*a),"TSA = "+fmt(6*a*a),"Volume = "+fmt(a*a*a)];
+     formulas=["LSA = 4a²","TSA = 6a²","Volume = a³"];break;
+    }
+    case "cuboid":{
+     let l=gv("l"),w=gv("w"),h=gv("h");
+     result=["LSA = "+fmt(2*h*(l+w)),"TSA = "+fmt(2*(l*w+w*h+h*l)),"Volume = "+fmt(l*w*h)];
+     formulas=["LSA = 2h(l+w)","TSA = 2(lw+wh+hl)","Volume = lwh"];break;
+    }
+    case "cylinder":{
+     let r=gv("r"),h=gv("h");
+     result=["CSA = "+fmt(2*pi*r*h),"TSA = "+fmt(2*pi*r*(r+h)),"Volume = "+fmt(pi*r*r*h)];
+     formulas=["CSA = 2πrh","TSA = 2πr(r+h)","Volume = πr²h"];break;
+    }
+    case "cone":{
+     let r=gv("r"),h=gv("h"),sl=Math.sqrt(r*r+h*h);
+     result=["Slant height = "+fmt(sl),"CSA = "+fmt(pi*r*sl),"TSA = "+fmt(pi*r*(r+sl)),"Volume = "+fmt(pi*r*r*h/3)];
+     formulas=["l = √(r²+h²)","CSA = πrl","TSA = πr(l+r)","Volume = ⅓πr²h"];break;
+    }
+    case "sphere":{
+     let r=gv("r");
+     result=["Surface area = "+fmt(4*pi*r*r),"Volume = "+fmt(4*pi*r*r*r/3)];
+     formulas=["Surface area = 4πr²","Volume = ⁴⁄₃πr³"];break;
+    }
+    case "hemisphere":{
+     let r=gv("r");
+     result=["CSA = "+fmt(2*pi*r*r),"TSA = "+fmt(3*pi*r*r),"Volume = "+fmt(2*pi*r*r*r/3)];
+     formulas=["CSA = 2πr²","TSA = 3πr²","Volume = ⅔πr³"];break;
+    }
+   }
+  }
+  let name=geo[dim][key].name;
+  out.textContent="NEO X GEOMETRY RESULTS\nShape: "+name+" ("+dim+")\n\nFORMULAS:\n"+
+   formulas.join("\n")+"\n\nCALCULATED RESULTS:\n"+
+   result.join("\n")+"\n\nArea and surface areas are in square units; volume is in cubic units.";
+  save("Geometry: "+name,result.join(", "));
+ }catch(e){out.textContent="GEOMETRY MESSAGE: "+e.message}
+}
+
+/* ========== HISTORY ========== */
+function save(q,a){
+ let h=[];try{h=JSON.parse(localStorage.getItem("neoxHistory")||"[]")}catch(e){}
+ h.unshift({q,a});h=h.slice(0,30);
+ try{localStorage.setItem("neoxHistory",JSON.stringify(h))}catch(e){}
+ displayHistory();
+}
+function displayHistory(){
+ let h=[];try{h=JSON.parse(localStorage.getItem("neoxHistory")||"[]")}catch(e){}
+ let box=document.getElementById("history");box.innerHTML="";
+ if(!h.length){box.textContent="No calculations yet.";return}
+ h.forEach(item=>{
+  let d=document.createElement("div");d.className="historyItem";
+  d.textContent=item.q+" = "+item.a;box.appendChild(d);
+ });
+}
+function clearHistory(){
+ try{localStorage.removeItem("neoxHistory")}catch(e){}
+ displayHistory();
+}
+
+/* ========== TOPIC EXPLORER ========== */
+const topicData={
+ "Arithmetic":"Arithmetic studies numbers and operations: addition, subtraction, multiplication and division.",
+ "Algebra":"Algebra uses symbols and variables to represent unknown quantities.",
+ "Equations":"Equations state that two expressions are equal. Solve for values that balance both sides.",
+ "Quadratics":"A quadratic equation has the form ax²+bx+c=0. Its roots can be found using the quadratic formula.",
+ "Trigonometry":"Trigonometry studies relationships between angles and sides. Its functions include sine, cosine and tangent. The calculator uses radians.",
+ "Coordinate Geometry":"Coordinate geometry represents points and shapes using coordinates. Distance = √((x₂-x₁)²+(y₂-y₁)²).",
+ "Geometry":"Geometry studies shapes, lines, angles, area, surface area and volume.",
+ "Calculus":"Calculus studies change and accumulation through differentiation and integration.",
+ "Statistics":"Statistics analyses data using mean, median, mode, variance and standard deviation.",
+ "Probability":"Probability measures how likely an event is. For equally likely outcomes, P = favourable/total.",
+ "Matrices":"Matrices are rectangular arrays of numbers used in transformations and equation systems.",
+ "Complex Numbers":"Complex numbers have the form a+bi, where i²=-1. Full complex arithmetic is not included in this calculator.",
+ "Logarithms":"A logarithm asks what power a base must be raised to in order to produce a number.",
+ "Sequences":"A sequence is an ordered list following a mathematical rule.",
+ "Number Theory":"Number theory studies integers, primes, factors and divisibility."};
+Object.entries(topicData).forEach(([name,desc])=>{
+ let b=document.createElement("button");b.className="topic";b.textContent=name;
+ b.onclick=()=>document.getElementById("calcResult").textContent=name+"\n\n"+desc;
+ document.getElementById("topics").appendChild(b);
+});
+
+
+/* ========== SYMBOLIC MATHEMATICS (SUPPORTED IDENTITIES) ========== */
+function symbolicMath(){
+ const src=document.getElementById('symbolicInput').value.trim().replace(/\s+/g,'');
+ const out=document.getElementById('symbolicResult');
+ try{
+  if(!src)throw Error('Enter an expression.');
+  let m=src.match(/^\(([a-z])([+-])(\d+)\)\^2$/i);
+  if(m){let v=m[1],n=+m[3],sg=m[2]==='+'?1:-1;out.textContent=`IDENTITY: (a ${sg>0?'+':'−'} b)² = a² ${sg>0?'+':'−'} 2ab + b²\nEXPANDED: ${v}^2 ${sg>0?'+':'−'} ${2*n}${v} + ${n*n}`;return;}
+  m=src.match(/^\(([a-z])\+(\d+)\)\(([a-z])-(\d+)\)$/i);
+  if(m&&m[1]===m[3]&&m[2]===m[4]){let v=m[1],n=+m[2];out.textContent=`DIFFERENCE OF SQUARES\nEXPANDED: ${v}^2 - ${n*n}\nIDENTITY: (a+b)(a-b)=a²-b²`;return;}
+  m=src.match(/^([+-]?\d*)?([a-z])\^2([+-]\d*\2)?([+-]\d+)?$/i);
+  if(m){
+   let v=m[2],a=m[1]||'1';if(a==='+')a='1';if(a==='-')a='-1';a=Number(a);
+   let b=m[3]?Number(m[3].replace(v,'' ).replace(/^\+/,'')||'1'):0;
+   if(m[3]&&m[3][0]==='-')b=-Math.abs(b);
+   let c=m[4]?Number(m[4]):0;
+   if(a!==0){let disc=b*b-4*a*c,roots=[];if(disc>=0){let q=Math.sqrt(disc);for(let r of [(-b+q)/(2*a),(-b-q)/(2*a)])if(Number.isInteger(r)&&!roots.includes(r))roots.push(r);}
+    if(roots.length){let factors=roots.map(r=>`(${v}${r>=0?'-':'+'}${Math.abs(r)})`);out.textContent=`QUADRATIC FACTORISATION\n${src} = ${a===1?'':a===-1?'-':a} ${factors.join('')}`;return;}
+    out.textContent=`QUADRATIC ANALYSIS\na = ${a}, b = ${b}, c = ${c}\nDiscriminant = ${disc}\n${disc<0?'No real roots.':disc===0?'One repeated real root.':'Two real roots.'}\nUse the main solver with numerical values for further evaluation.`;return;
+   }
+  }
+  let val=parseExpression(src,{});out.textContent=`CONSTANT SIMPLIFICATION\n${src} = ${fmt(val)}\n\nThis expression was evaluated exactly only to the precision supported by JavaScript numbers.`;
+ }catch(e){out.textContent='SYMBOLIC ENGINE NOTE: '+e.message+'\n\nCurrent symbolic coverage: selected square identities, difference of squares, integer-root quadratic factorisation, and constant-expression simplification.';}
+}
+
+/* ========== MATRIX LABORATORY ========== */
+function readMatrix(id){let rows=document.getElementById(id).value.trim().split(/\n|;/).filter(x=>x.trim());if(!rows.length)throw Error('Enter matrix '+id.slice(-1)+'.');let A=rows.map(r=>r.trim().split(/[ ,]+/).map(Number));let n=A[0].length;if(!n||A.some(r=>r.length!==n||r.some(v=>!Number.isFinite(v))))throw Error('Matrix rows must have the same number of valid numbers.');return A;}
+function detMatrix(A){if(A.length!==A[0].length)throw Error('Determinant requires a square matrix.');let M=A.map(r=>r.slice()),d=1,n=M.length;for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;if(Math.abs(M[p][c])<1e-12)return 0;if(p!==c){[M[p],M[c]]=[M[c],M[p]];d=-d;}let pivot=M[c][c];d*=pivot;for(let r=c+1;r<n;r++){let f=M[r][c]/pivot;for(let j=c+1;j<n;j++)M[r][j]-=f*M[c][j];}}return d;}
+function inverseMatrix(A){let n=A.length;if(A.some(r=>r.length!==n))throw Error('Inverse requires a square matrix.');let M=A.map((r,i)=>[...r,...r.map((_,j)=>i===j?1:0)]);for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;if(Math.abs(M[p][c])<1e-12)throw Error('Matrix is singular; inverse does not exist.');[M[p],M[c]]=[M[c],M[p]];let d=M[c][c];M[c]=M[c].map(v=>v/d);for(let r=0;r<n;r++)if(r!==c){let f=M[r][c];M[r]=M[r].map((v,j)=>v-f*M[c][j]);}}return M.map(r=>r.slice(n));}
+function matrixOperation(op){let out=document.getElementById('matrixResult');try{let A=readMatrix('matrixA'),R;if(op==='det')R='det(A) = '+fmt(detMatrix(A));else if(op==='inverse')R='A⁻¹ =\n'+inverseMatrix(A).map(r=>r.map(fmt).join('\t')).join('\n');else{let B=readMatrix('matrixB');if(op==='add'){if(A.length!==B.length||A[0].length!==B[0].length)throw Error('Addition requires matrices of the same dimensions.');R=A.map((r,i)=>r.map((v,j)=>fmt(v+B[i][j])).join('\t')).join('\n');R='A + B =\n'+R;}else{if(A[0].length!==B.length)throw Error('Columns of A must equal rows of B.');let C=A.map(r=>B[0].map((_,j)=>r.reduce((s,v,k)=>s+v*B[k][j],0)));R='A × B =\n'+C.map(r=>r.map(fmt).join('\t')).join('\n');}}out.textContent=R;}catch(e){out.textContent='MATRIX ERROR: '+e.message;}}
+
+/* ========== 3D SURFACE PLOTTER ========== */
+function drawSurface(){let c=document.getElementById('surfaceCanvas'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);g.fillStyle='#071225';g.fillRect(0,0,W,H);let rx=Number(document.getElementById('surfaceRX').value)*Math.PI/180,rz=Number(document.getElementById('surfaceRZ').value)*Math.PI/180,expr=document.getElementById('surfaceExpr').value||'x^2+y^2';let project=(x,y,z)=>{let X=x*Math.cos(rz)-y*Math.sin(rz),Y=x*Math.sin(rz)+y*Math.cos(rz),Y2=Y*Math.cos(rx)-z*Math.sin(rx),Z=Y*Math.sin(rx)+z*Math.cos(rx);return [W/2+X*37,H/2+Y2*30-Z*24];};g.strokeStyle='#55dff5';g.lineWidth=1;let count=28,range=5,valid=0;for(let i=0;i<=count;i++){for(let j=0;j<=count;j++){let x=-range+2*range*i/count,y=-range+2*range*j/count;try{let z=parseExpression(expr,{x,y});if(!Number.isFinite(z)||Math.abs(z)>30)continue;let a=project(x,y,z);if(j<count){let y2=-range+2*range*(j+1)/count,z2=parseExpression(expr,{x,y:y2});if(Number.isFinite(z2)&&Math.abs(z2)<30){let b=project(x,y2,z2);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();}}if(i<count){let x2=-range+2*range*(i+1)/count,z2=parseExpression(expr,{x:x2,y});if(Number.isFinite(z2)&&Math.abs(z2)<30){let b=project(x2,y,z2);g.beginPath();g.moveTo(...a);g.lineTo(...b);g.stroke();}}valid++;}catch(e){}}}document.getElementById('surfaceInfo').textContent=`Surface z = ${expr}\nRendered ${valid} valid sample points. Range: x,y ∈ [-5,5]. This is a wireframe visualization.`;}
+
+/* ========== INTERACTIVE GEOMETRY BOARD ========== */
+let constructionPoints=[];const cc=document.getElementById('constructionCanvas'),cg=cc.getContext('2d');
+function drawConstruction(){cg.clearRect(0,0,cc.width,cc.height);cg.fillStyle='#071225';cg.fillRect(0,0,cc.width,cc.height);cg.strokeStyle='#183958';cg.lineWidth=1;for(let x=0;x<cc.width;x+=30){cg.beginPath();cg.moveTo(x,0);cg.lineTo(x,cc.height);cg.stroke();}for(let y=0;y<cc.height;y+=30){cg.beginPath();cg.moveTo(0,y);cg.lineTo(cc.width,y);cg.stroke();}let mode=document.getElementById('constructMode').value;cg.strokeStyle='#68efff';cg.fillStyle='#ff8fe8';cg.lineWidth=3;if(constructionPoints.length>1){cg.beginPath();cg.moveTo(...constructionPoints[0]);constructionPoints.slice(1).forEach(p=>cg.lineTo(...p));if(mode==='polygon'||(mode==='triangle'&&constructionPoints.length>=3))cg.closePath();cg.stroke();}if(mode==='circle'&&constructionPoints.length===2){let a=constructionPoints[0],b=constructionPoints[1];cg.beginPath();cg.arc(a[0],a[1],Math.hypot(a[0]-b[0],a[1]-b[1]),0,Math.PI*2);cg.stroke();}constructionPoints.forEach((p,i)=>{cg.beginPath();cg.arc(p[0],p[1],6,0,Math.PI*2);cg.fill();cg.fillStyle='#fff';cg.fillText(String(i+1),p[0]+9,p[1]-9);cg.fillStyle='#ff8fe8';});document.getElementById('constructionInfo').textContent=`Construction: ${mode}. Points placed: ${constructionPoints.length}.`}
+cc.addEventListener('click',e=>{let r=cc.getBoundingClientRect();constructionPoints.push([(e.clientX-r.left)*cc.width/r.width,(e.clientY-r.top)*cc.height/r.height]);drawConstruction();});function undoConstruction(){constructionPoints.pop();drawConstruction()}function clearConstruction(){constructionPoints=[];drawConstruction()}function finishConstruction(){let mode=document.getElementById('constructMode').value,need=mode==='circle'?2:mode==='line'?2:mode==='triangle'?3:3;if(constructionPoints.length<need){document.getElementById('constructionInfo').textContent=`Need at least ${need} points.`;return;}drawConstruction();document.getElementById('constructionInfo').textContent=`${mode.toUpperCase()} construction displayed with ${constructionPoints.length} points. These are geometric sketches, not a proof-grade construction.`;}function downloadConstruction(){let mode=document.getElementById('constructMode').value,pts=constructionPoints.map(p=>p.join(',')).join(' '),shape=mode==='circle'&&constructionPoints.length===2?`<circle cx="${constructionPoints[0][0]}" cy="${constructionPoints[0][1]}" r="${Math.hypot(constructionPoints[0][0]-constructionPoints[1][0],constructionPoints[0][1]-constructionPoints[1][1])}"/>`:`<polyline points="${pts}" ${mode==='triangle'||mode==='polygon'?'close="true"':''}/>`;let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420"><rect width="100%" height="100%" fill="#071225"/><g fill="none" stroke="#68efff" stroke-width="3">${shape}</g></svg>`;let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));a.download='NEO_X_Geometry.svg';a.click();URL.revokeObjectURL(a.href);}
+
+/* ========== ADVANCED NUMERICAL AND VECTOR MODULES ========== */
+function findPolynomialRoots(){
+ const out=document.getElementById('rootResult');
+ try{
+  const expr=document.getElementById('rootExpr').value.trim();
+  const lo=Number(document.getElementById('rootMin').value),hi=Number(document.getElementById('rootMax').value);
+  const steps=Math.max(100,Math.min(20000,Math.floor(Number(document.getElementById('rootSteps').value)||4000)));
+  const tol=Number(document.getElementById('rootPrecision').value);
+  if(!expr||!Number.isFinite(lo)||!Number.isFinite(hi)||lo>=hi)throw Error('Enter a function and a valid interval where minimum is less than maximum.');
+  const f=x=>parseExpression(expr,{x});
+  const roots=[];let x0=lo,y0=f(x0);if(!Number.isFinite(y0))y0=NaN;
+  for(let i=1;i<=steps;i++){
+   const x1=lo+(hi-lo)*i/steps;let y1;try{y1=f(x1)}catch(e){y1=NaN}
+   if(Number.isFinite(y0)&&Math.abs(y0)<tol*10)roots.push(x0);
+   if(Number.isFinite(y0)&&Number.isFinite(y1)&&y0*y1<0){
+    let a=x0,b=x1,fa=y0;
+    for(let k=0;k<100&&b-a>tol;k++){let m=(a+b)/2,fm=f(m);if(Math.abs(fm)<tol){a=b=m;break;}if(fa*fm<=0)b=m;else{a=m;fa=fm;}}
+    roots.push((a+b)/2);
+   }
+   x0=x1;y0=y1;
+  }
+  if(Number.isFinite(y0)&&Math.abs(y0)<tol*10)roots.push(x0);
+  const unique=[];roots.sort((a,b)=>a-b).forEach(r=>{if(!unique.length||Math.abs(r-unique[unique.length-1])>Math.max(tol*20,(hi-lo)/steps*.8))unique.push(r)});
+  out.textContent=`FUNCTION: ${expr}\nSEARCH INTERVAL: [${fmt(lo)}, ${fmt(hi)}]\n\n`+(unique.length?`APPROXIMATE REAL ROOTS (${unique.length}):\n`+unique.map((r,i)=>`${i+1}. x ≈ ${fmt(r)}   f(x) ≈ ${fmt(f(r))}`).join('\n'):'No sign-changing roots detected in this interval.')+'\n\nMethod: interval scan + bisection. Repeated roots that do not cross the x-axis can be missed; increase scan steps or change interval.';
+ }catch(e){out.textContent='ROOT FINDER: '+e.message;}
+}
+function readVector(id){const a=document.getElementById(id).value.split(',').map(Number);if(![2,3].includes(a.length)||a.some(v=>!Number.isFinite(v)))throw Error('Enter exactly 2 or 3 finite components, e.g. 2,3 or 2,3,4.');return a;}
+function vectorOperation(op){const out=document.getElementById('vectorResult');try{const A=readVector('vectorA'),B=readVector('vectorB');if(A.length!==B.length)throw Error('Both vectors must have the same dimension.');const dot=A.reduce((s,v,i)=>s+v*B[i],0),mag=v=>Math.sqrt(v.reduce((s,x)=>s+x*x,0));let result='';
+ if(op==='add'||op==='subtract'){const C=A.map((v,i)=>op==='add'?v+B[i]:v-B[i]);result=`${op==='add'?'A + B':'A − B'} = (${C.map(fmt).join(', ')})`;}
+ if(op==='dot')result=`A · B = ${fmt(dot)}`;
+ if(op==='cross'){if(A.length!==3)throw Error('Cross product is defined here for 3D vectors only.');const C=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]];result=`A × B = (${C.map(fmt).join(', ')})`;}
+ if(op==='angle'){const den=mag(A)*mag(B);if(den===0)throw Error('Angle is undefined for a zero vector.');const c=Math.max(-1,Math.min(1,dot/den));result=`cos θ = ${fmt(c)}\nθ = ${fmt(Math.acos(c)*180/Math.PI)}° (${fmt(Math.acos(c))} radians)`;}
+ if(op==='magnitudes')result=`|A| = ${fmt(mag(A))}\n|B| = ${fmt(mag(B))}\nA · B = ${fmt(dot)}`;
+ out.textContent=`A = (${A.map(fmt).join(', ')})\nB = (${B.map(fmt).join(', ')})\n${result}`;
+ }catch(e){out.textContent='VECTOR ERROR: '+e.message;}}
+function gcdInt(a,b){a=Math.abs(Math.trunc(a));b=Math.abs(Math.trunc(b));while(b)[a,b]=[b,a%b];return a;}
+function primeFactors(n){n=Math.abs(Math.trunc(n));const f=[];for(let p=2;p*p<=n&&p<1e7;p+=(p===2?1:2)){let k=0;while(n%p===0){n/=p;k++;}if(k)f.push(k===1?`${p}`:`${p}^${k}`);}if(n>1)f.push(String(n));return f.length?f.join(' × '):'1';}
+function isPrime(n){if(!Number.isSafeInteger(n)||n<2)return false;if(n%2===0)return n===2;for(let d=3;d*d<=n;d+=2)if(n%d===0)return false;return true;}
+function numberTheory(op){const out=document.getElementById('numberTheoryResult');try{const a=Number(document.getElementById('ntA').value),b=Number(document.getElementById('ntB').value),m=Number(document.getElementById('ntM').value);if(!Number.isSafeInteger(a)||!Number.isSafeInteger(b)||!Number.isSafeInteger(m))throw Error('Use safe whole-number integers.');let s='';
+ if(op==='gcd'){const g=gcdInt(a,b),l=(a===0||b===0)?0:Math.abs(a/g*b);s=`GCD(${a}, ${b}) = ${g}\nLCM(${a}, ${b}) = ${l}\nEuclidean algorithm gives the greatest common divisor.`;}
+ if(op==='factor'){if(a===0)throw Error('Zero has no finite prime factorisation.');s=`${a} = ${a<0?'-1 × ':''}${primeFactors(a)}\nPrime factors are listed with multiplicity using exponents.`;}
+ if(op==='prime')s=`A = ${a}: ${isPrime(a)?'PRIME':'NOT PRIME'}\nB = ${b}: ${isPrime(b)?'PRIME':'NOT PRIME'}\nPrimality checked by trial division.`;
+ if(op==='mod'){if(m<=0)throw Error('Modulus must be a positive integer.');const mod=x=>((x%m)+m)%m;s=`Modulus m = ${m}\nA mod m = ${mod(a)}\nB mod m = ${mod(b)}\n(A + B) mod m = ${mod(a+b)}\n(A × B) mod m = ${mod(a*b)}\nA^2 mod m = ${mod(a*a)}\nThis module uses safe integer inputs; very large products may exceed exact integer precision.`;}
+ out.textContent=s;
+ }catch(e){out.textContent='NUMBER THEORY ERROR: '+e.message;}}
+function calculateSequence(){const out=document.getElementById('sequenceResult');try{const type=document.getElementById('sequenceType').value,n=Math.max(1,Math.min(10000,Math.floor(Number(document.getElementById('sequenceN').value)))),a=Number(document.getElementById('sequenceA').value),d=Number(document.getElementById('sequenceD').value);if(!Number.isFinite(a)||!Number.isFinite(d)||!Number.isFinite(n))throw Error('Enter valid finite values.');const term=i=>type==='arithmetic'?a+(i-1)*d:a*Math.pow(d,i-1);const sum=type==='arithmetic'?n*(2*a+(n-1)*d)/2:(d===1?a*n:a*(1-Math.pow(d,n))/(1-d));const shown=Math.min(n,30),items=Array.from({length:shown},(_,i)=>fmt(term(i+1)));out.textContent=`TYPE: ${type.toUpperCase()} SEQUENCE\nFIRST TERM: ${fmt(a)}\n${type==='arithmetic'?'COMMON DIFFERENCE':'COMMON RATIO'}: ${fmt(d)}\nNUMBER OF TERMS: ${n}\n\n nth term: aₙ = ${fmt(term(n))}\nSum of first ${n} terms: ${fmt(sum)}\n\nFIRST ${shown} TERMS:\n${items.join(', ')}${n>shown?' …':''}`;}catch(e){out.textContent='SEQUENCE ERROR: '+e.message;}}
+
+/* ========== MANDELBROT FRACTAL EXPLORER ========== */
+let fractalCenter=[-.5,0];function drawFractal(){let c=document.getElementById('fractalCanvas'),g=c.getContext('2d'),W=c.width,H=c.height,zoom=Math.max(1,Math.min(1e6,Number(document.getElementById('fractalZoom').value)||1)),maxIt=Math.max(20,Math.min(500,Number(document.getElementById('fractalIterations').value)||100)),im=g.createImageData(W,H);for(let py=0;py<H;py++)for(let px=0;px<W;px++){let cr=fractalCenter[0]+(px-W/2)/(W*.28*zoom),ci=fractalCenter[1]-(py-H/2)/(W*.28*zoom),x=0,y=0,it=0;while(x*x+y*y<=4&&it<maxIt){let xt=x*x-y*y+cr;y=2*x*y+ci;x=xt;it++;}let k=(py*W+px)*4;if(it===maxIt){im.data[k]=5;im.data[k+1]=8;im.data[k+2]=24;}else{let t=it/maxIt;im.data[k]=Math.floor(40+210*t);im.data[k+1]=Math.floor(80+130*(1-t));im.data[k+2]=Math.floor(180+70*Math.sin(t*12));}im.data[k+3]=255;}g.putImageData(im,0,0);document.getElementById('fractalInfo').textContent=`Mandelbrot set • zoom ${fmt(zoom)}× • ${maxIt} iterations • centre (${fmt(fractalCenter[0])}, ${fmt(fractalCenter[1])}). Click image to zoom.`;}
+document.getElementById('fractalCanvas').addEventListener('click',e=>{let c=e.currentTarget,r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,z=Math.max(1,Number(document.getElementById('fractalZoom').value)||1);fractalCenter[0]+=(x-.5)*2.8/z;fractalCenter[1]-=(y-.5)*2.1/z;document.getElementById('fractalZoom').value=Math.min(1e6,z*2);drawFractal();});
+
+/* ========== COMPLEX NUMBER OPERATIONS ========== */
+function complexOperation(){
+ const out=document.getElementById('complexResult');
+ const ar=Number(document.getElementById('complexAReal').value),ai=Number(document.getElementById('complexAImag').value),br=Number(document.getElementById('complexBReal').value),bi=Number(document.getElementById('complexBImag').value),op=document.getElementById('complexOperationType').value;
+ if(![ar,ai,br,bi].every(Number.isFinite)){out.textContent='Enter valid finite real and imaginary parts.';return;}
+ const fmtC=(r,i)=>{const re=Number(r.toPrecision(10)),im=Number(i.toPrecision(10));return `${re}${im<0?' − ':' + '}${Math.abs(im)}i`;};
+ let r=0,i=0,label='';
+ if(op==='add'){r=ar+br;i=ai+bi;label='A + B';}
+ else if(op==='subtract'){r=ar-br;i=ai-bi;label='A − B';}
+ else if(op==='multiply'){r=ar*br-ai*bi;i=ar*bi+ai*br;label='A × B';}
+ else if(op==='divide'){const den=br*br+bi*bi;if(den===0){out.textContent='Division by zero complex number is undefined.';return;}r=(ar*br+ai*bi)/den;i=(ai*br-ar*bi)/den;label='A ÷ B';}
+ else if(op==='conjugate'){r=ar;i=-ai;label='Conjugate of A';}
+ else if(op==='magnitude'){out.textContent=`A = ${fmtC(ar,ai)}
+|A| = ${Math.hypot(ar,ai)}
+|A| = √(${ar}² + ${ai}²)`;return;}
+ else if(op==='argument'){out.textContent=`A = ${fmtC(ar,ai)}
+Argument = ${Math.atan2(ai,ar)} radians
+Argument = ${Math.atan2(ai,ar)*180/Math.PI}°`;return;}
+ out.textContent=`A = ${fmtC(ar,ai)}
+B = ${fmtC(br,bi)}
+${label} = ${fmtC(r,i)}
+
+Real part: ${r}
+Imaginary part: ${i}`;
+}
+
+/* ========== PROBABILITY SIMULATOR ========== */
+function runProbability(){let n=Math.max(1,Math.min(100000,Math.floor(Number(document.getElementById('probTrials').value)||1))),type=document.getElementById('probType').value,counts={},labels=[];if(type==='coin')labels=['Heads','Tails'];else if(type==='dice')labels=['1','2','3','4','5','6'];else labels=['2','3','4','5','6','7','8','9','10','11','12'];labels.forEach(k=>counts[k]=0);for(let i=0;i<n;i++){let v;if(type==='coin')v=Math.random()<.5?'Heads':'Tails';else if(type==='dice')v=String(1+Math.floor(Math.random()*6));else v=String(2+Math.floor(Math.random()*6)+Math.floor(Math.random()*6));counts[v]++;}let lines=labels.map(k=>`${k}: ${counts[k]} (${(counts[k]/n*100).toFixed(2)}%)`);document.getElementById('probResult').textContent=`EXPERIMENT: ${type==='coin'?'Coin toss':type==='dice'?'Single die':'Two dice sum'}\nTRIALS: ${n}\n\n${lines.join('\n')}\n\nResults vary because this is a random simulation.`;let c=document.getElementById('probCanvas'),g=c.getContext('2d'),W=c.width,H=c.height;g.clearRect(0,0,W,H);g.fillStyle='#071225';g.fillRect(0,0,W,H);let max=Math.max(1,...labels.map(k=>counts[k]));let bw=W/labels.length*.65;labels.forEach((k,i)=>{let h=counts[k]/max*(H-45),x=(i+.5)*W/labels.length-bw/2;g.fillStyle='#59dff5';g.fillRect(x,H-25-h,bw,h);g.fillStyle='#fff';g.font='14px Arial';g.textAlign='center';g.fillText(k,x+bw/2,H-7);});}
+
+
+/* ========== STARTUP ========== */
+renderGeometryUI();
+displayHistory();
+showVariables();
+drawGraph();
+drawSurface();drawConstruction();drawFractal();
+</script>
+</body>
+</html>
